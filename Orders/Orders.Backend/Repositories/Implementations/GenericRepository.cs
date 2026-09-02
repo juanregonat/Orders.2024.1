@@ -57,9 +57,18 @@ namespace Orders.Backend.Repositories.Implementations
                     Result = entity
                 };
             }
-            catch (DbUpdateException)
+            catch (DbUpdateException ex)
             {
-                return DbUpdateExceptionActionResponse();
+                if (ex.InnerException!.Message.Contains("duplicate"))
+                {
+                    return DbUpdateExceptionActionResponse();
+                }
+                return new ActionResponse<T>
+                {
+                    WasSuccess = false,
+                    Message = ex.Message
+                };
+
             }
             catch (Exception exception)
             {
@@ -76,7 +85,7 @@ namespace Orders.Backend.Repositories.Implementations
                 return new ActionResponse<T>
                 {
                     WasSuccess = false,
-                    Messagge = "Registro no encontrado"
+                    Message = "Registro no encontrado"
                 };
             }
             try
@@ -93,7 +102,7 @@ namespace Orders.Backend.Repositories.Implementations
                 return new ActionResponse<T>
                 {
                     WasSuccess = false,
-                    Messagge = "Error al borrar el registro (registros relacionados)"
+                    Message = "Error al borrar el registro (registros relacionados)"
                 };
                 throw;
             }
@@ -107,7 +116,7 @@ namespace Orders.Backend.Repositories.Implementations
                 return new ActionResponse<T>
                 {
                     WasSuccess = false,
-                    Messagge = "Registro no encontrado"
+                    Message = "Registro no encontrado"
                 };
             }
             return new ActionResponse<T>
@@ -138,9 +147,18 @@ namespace Orders.Backend.Repositories.Implementations
                     Result = entity
                 };
             }
-            catch (DbUpdateException)
+            catch (DbUpdateException ex)
             {
-                return DbUpdateExceptionActionResponse();
+                if (ex.InnerException!.Message.Contains("duplicate"))
+                {
+                    return DbUpdateExceptionActionResponse();
+                }
+                return new ActionResponse<T>
+                {
+                    WasSuccess = false,
+                    Message = ex.Message
+                };
+
             }
             catch (Exception exception)
             {
@@ -154,7 +172,7 @@ namespace Orders.Backend.Repositories.Implementations
             return new ActionResponse<T>
             {
                 WasSuccess = false,
-                Messagge = "Ya existe ese registro"
+                Message = "Ya existe ese registro"
             };
         }
 
@@ -163,7 +181,7 @@ namespace Orders.Backend.Repositories.Implementations
             return new ActionResponse<T>
             {
                 WasSuccess = false,
-                Messagge = exception.Message
+                Message = exception.Message
             };
         }
     }

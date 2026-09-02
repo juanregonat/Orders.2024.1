@@ -30,7 +30,7 @@ namespace Orders.Backend.Repositories.Implementations
                 return new ActionResponse<Country>
                 {
                     WasSuccess = false,
-                    Messagge = "Pais no encontrado"
+                    Message = "Pais no encontrado"
                 };
             }
 

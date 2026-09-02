@@ -65,7 +65,7 @@ namespace Orders.Backend.Controllers
             {
                 return Ok(action.Result);
             }
-            return BadRequest(action.Messagge);
+            return BadRequest(action.Message);
         }
 
         [HttpPut]
@@ -76,7 +76,7 @@ namespace Orders.Backend.Controllers
             {
                 return Ok(action.Result);
             }
-            return BadRequest(action.Messagge);
+            return BadRequest(action.Message);
         }
 
 
@@ -88,7 +88,7 @@ namespace Orders.Backend.Controllers
             {
                 return Ok(NoContent());
             }
-            return BadRequest(action.Messagge);
+            return BadRequest(action.Message);
         }
 
     }

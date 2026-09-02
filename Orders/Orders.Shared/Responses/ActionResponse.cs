@@ -5,7 +5,7 @@
         //si la operacion es exitosa, da un resultado, sino devuelve un mensaje (de error)
         public bool WasSuccess { get; set; }
 
-        public string? Messagge { get; set; }
+        public string? Message { get; set; }
 
         public T? Result { get; set; }
     }

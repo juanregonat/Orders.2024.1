@@ -13,12 +13,11 @@ else
         <div class="card">
             <div class="card-header">
                 <span>
-                    <i class="bi bi-person-circle" /> Registrar Nuevo  Usuario
+                    <i class="bi bi-person-circle" /> Registrar Nuevo Usuario
                     <button class="btn btn-sm btn-primary float-end" type="submit"><i class="bi bi-person-add" /> Registrar</button>
                 </span>
             </div>
             <div class="card-body">
-
                 <div class="row">
                     <div class="col-6">
                         <div class="mb-3">
@@ -116,24 +115,13 @@ else
                                 <ValidationMessage For="@(() => userDTO.CityId)" />
                             </div>
                         </div>
-
-
-                        <div class="mb-3">
-                            <label>Foto:</label>
-                            <div>
-                                <InputText class="form-control" @bind-Value="@userDTO.Photo" />
-                                <ValidationMessage For="@(() => userDTO.Photo)" />
-                            </div>
-                        </div>
-
-                        <div class="mb-3">
+                       <div class="mb-3">
                             <label>Contraseña:</label>
-                            <div>
-                                <InputText type="password" class="form-control" @bind-Value="@userDTO.Password" />
-                                <ValidationMessage For="@(() => userDTO.Password)" />
-                            </div>
+                                <div>
+                                    <InputText type="password" class="form-control" @bind-Value="@userDTO.Password" />
+                                    <ValidationMessage For="@(() => userDTO.Password)" />
+                                </div>
                         </div>
-
                         <div class="mb-3">
                             <label>Confirmación de contraseña:</label>
                             <div>
@@ -141,12 +129,13 @@ else
                                 <ValidationMessage For="@(() => userDTO.PasswordConfirm)" />
                             </div>
                         </div>
+                        <div class="mb-3">
+                            <InputImg Label="Foto" ImageSelected="ImageSelected" ImageURL="@imageUrl" />
+                        </div>
+
                     </div>
                 </div>
             </div>
         </div>
-
-        
-
     </EditForm>
 }

@@ -29,7 +29,7 @@ namespace Orders.Backend.Repositories.Implementations
                 return new ActionResponse<State>
                 {
                     WasSuccess = false,
-                    Messagge = "Estado no encontrado"
+                    Message = "Estado no encontrado"
                 };
             }
 
